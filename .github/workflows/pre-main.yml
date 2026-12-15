@@ -98,6 +98,8 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Run all version query scripts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           failed=0
           for component in pebble acme-dns operator ubi9-python; do
