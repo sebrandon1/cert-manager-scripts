@@ -16,7 +16,7 @@ if [[ ! "$OCP_VERSION" =~ ^4\.[0-9]+$ ]]; then
 fi
 
 if [[ ! "$CERT_MANAGER_VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-	echo "Invalid CERT_MANAGER_VERSION '$CERT_MANAGER_VERSION'; expected a version such as v1.20.1" >&2
+	echo "Invalid CERT_MANAGER_VERSION '$CERT_MANAGER_VERSION'; expected a version such as v1.21.0" >&2
 	exit 2
 fi
 
