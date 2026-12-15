@@ -127,6 +127,7 @@ make install-fake-dns
 Reinstall Pebble with DNS-01 support and create the issuer:
 
 ```bash
+# Use fake-dns-api.<FAKEDNS_NAMESPACE>.svc.cluster.local if you changed FAKEDNS_NAMESPACE
 DNS_SERVER=fake-dns-api.fake-dns.svc.cluster.local:53 make install-pebble
 make create-dns01-issuer
 ```
@@ -171,7 +172,7 @@ See the full [Troubleshooting Guide](troubleshooting.md) for common issues and s
 ## Cleanup
 
 ```bash
-make clean                          # Remove certs, issuers, Pebble, fake DNS (keeps operator)
+make clean                          # Remove toolkit-owned certs, issuers, Pebble, DNS (keeps operator)
 make uninstall-cert-manager-operator  # Remove operator (interactive confirm)
 ```
 

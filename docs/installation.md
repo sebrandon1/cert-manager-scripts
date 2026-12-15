@@ -69,13 +69,15 @@ Installs the cert-manager Operator for Red Hat OpenShift following the official 
 # Or using Make (recommended)
 make install-cert-manager-operator
 
-# Override OLM subscription channel (default: minor channel of CERT_MANAGER_VERSION, e.g. stable-v1.19)
+# Override OLM subscription channel (default: minor channel of CERT_MANAGER_VERSION, e.g. stable-v1.21)
 CHANNEL=stable-v1.21 CERT_MANAGER_VERSION=v1.21.0 make install-cert-manager-operator
 ```
 
 **Environment variables:**
 - `CERT_MANAGER_VERSION` — requested startingCSV version (default: `v1.21.0`)
 - `CHANNEL` — OLM Subscription channel (default: `stable-vX.Y` derived from `CERT_MANAGER_VERSION`; the floating `stable-v1` channel skips z-stream releases such as v1.19.2)
+
+See the [Configuration Reference](configuration.md) for every variable, including component versions and namespace overrides.
 
 **What it does:**
 - Checks prerequisites (oc CLI, envsubst, cluster login, admin privileges)
@@ -291,7 +293,7 @@ oc get certificaterequest,order,challenge -A
 To remove components:
 
 ```bash
-# Clean up certificates, issuers, and Pebble
+# Clean up toolkit-owned certificates, issuers, monitoring, and test servers
 make clean
 
 # Uninstall cert-manager-operator (WARNING: use with caution)

@@ -39,6 +39,8 @@ envsubst < yaml/certificates/test-certificate.yaml | oc apply -f -
 | `CERT_COMMON_NAME` | Certificate common name |
 | `CERT_DNS_NAME` | DNS name(s) for the certificate |
 | `ISSUER_NAME` | ClusterIssuer to use |
+| `CERT_DURATION` | Duration for the short-lived renewal test cert (default `6m`) |
+| `CERT_RENEW_BEFORE` | Renewal window for the short-lived renewal test cert (default `3m`) |
 
 ## Certificate Lifecycle
 

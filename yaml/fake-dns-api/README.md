@@ -32,6 +32,7 @@ envsubst < yaml/fake-dns-api/service.yaml | oc apply -f -
 | Variable | Description |
 |----------|-------------|
 | `FAKEDNS_NAMESPACE` | Namespace for fake DNS deployment |
+| `UBI9_PYTHON_VERSION` | Image tag (`registry.access.redhat.com/ubi9/python-39`, default `9.9`) |
 
 ## How It Works
 

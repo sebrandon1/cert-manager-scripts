@@ -26,6 +26,7 @@ envsubst < yaml/pebble-challtestsrv/service.yaml | oc apply -f -
 | Variable | Description |
 |----------|-------------|
 | `PEBBLE_NAMESPACE` | Namespace (typically same as Pebble) |
+| `PEBBLE_CHALLTESTSRV_VERSION` | Image tag (`ghcr.io/letsencrypt/pebble-challtestsrv`, default `v2.10.3`) |
 
 ## Ports
 
