@@ -70,7 +70,7 @@ Installs the cert-manager Operator for Red Hat OpenShift following the official 
 make install-cert-manager-operator
 
 # Override OLM subscription channel (default: minor channel of CERT_MANAGER_VERSION, e.g. stable-v1.19)
-CHANNEL=stable-v1.20 CERT_MANAGER_VERSION=v1.20.1 make install-cert-manager-operator
+CHANNEL=stable-v1.21 CERT_MANAGER_VERSION=v1.21.0 make install-cert-manager-operator
 ```
 
 **Environment variables:**

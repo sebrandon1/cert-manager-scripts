@@ -6,7 +6,7 @@ on:
       cert-manager-version:
         required: false
         type: string
-        default: 'v1.20.1'
+        default: 'v1.21.0'
       checkout-ref:
         required: false
         type: string
