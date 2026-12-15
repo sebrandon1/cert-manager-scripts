@@ -37,6 +37,14 @@ envsubst < yaml/issuers/pebble-clusterissuer.yaml | oc apply -f -
 | `ACME_EMAIL` | Email for ACME account registration |
 | `INGRESS_CLASS` | Ingress class for HTTP-01 challenges |
 | `DNS_SERVER` | DNS server for RFC2136 (DNS-01 only) |
+| `SELFSIGNED_ISSUER_NAME` | Self-signed ClusterIssuer name (default `selfsigned-issuer`) |
+| `CA_ISSUER_NAME` | Root-CA-backed ClusterIssuer name (default `selfsigned-ca-issuer`) |
+| `ROOT_CA_NAME` | Root CA Certificate name (default `root-ca`) |
+| `ROOT_CA_SECRET_NAME` | Root CA TLS secret (default `root-ca-secret`) |
+| `ROOT_CA_COMMON_NAME` | Root CA subject CN (default `cluster-root-ca`) |
+| `ROOT_CA_ORG` | Root CA subject O (default `OpenShift`) |
+| `ROOT_CA_DURATION` | Root CA lifetime (default `87600h`) |
+| `ROOT_CA_RENEW_BEFORE` | Root CA renewal window (default `8760h`) |
 
 ## Issuer Types
 

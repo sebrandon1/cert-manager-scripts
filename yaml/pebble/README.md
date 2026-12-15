@@ -35,6 +35,7 @@ envsubst < yaml/pebble/route.yaml | oc apply -f -
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `PEBBLE_NAMESPACE` | `pebble` | Namespace for Pebble |
+| `PEBBLE_VERSION` | `2.10.3` | Pebble image tag (`ghcr.io/letsencrypt/pebble`) |
 | `DNS_SERVER` | `8.8.8.8:53` | DNS server for challenge validation |
 | `PEBBLE_ALWAYS_VALID` | `0` | Auto-validate challenges (1=yes, 0=no) |
 

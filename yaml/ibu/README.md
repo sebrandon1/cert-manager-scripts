@@ -39,6 +39,20 @@ Velero Backup and Restore CRs that simulate IBU behavior:
 - `backup.yaml` / `restore.yaml` - Default behavior (certificates regenerated)
 - `backup-preserved.yaml` / `restore-preserved.yaml` - LCA label preservation
 
+## Variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `MINIO_NAMESPACE` | `minio` | Namespace for MinIO and its BuildConfig/ImageStream |
+| `OADP_NAMESPACE` | `openshift-adp` | Namespace for the OADP operator |
+| `MINIO_VERSION` | `RELEASE.2025-10-15T17-29-55Z` | MinIO source tag built in-cluster |
+| `MINIO_MC_VERSION` | `RELEASE.2025-08-13T08-35-41Z` | MinIO client source tag built in-cluster |
+| `MINIO_IMAGE` | `image-registry.openshift-image-registry.svc:5000/<ns>/minio:<tag>` | Built image reference |
+| `MINIO_ACCESS_KEY` / `MINIO_SECRET_KEY` | `minio` / `minio123` | Test credentials (not for production) |
+| `BACKUP_NAME` | `ibu-preserved-backup`, or a timestamped name in the run scripts | Velero Backup name |
+| `RESTORE_NAME` | `$BACKUP_NAME` | Velero Restore name |
+| `TARGET_NAMESPACE` | `default` | Namespace holding the certificates under test |
+
 ## Test Scenarios
 
 | Scenario | Backup CR | Result |

@@ -33,6 +33,7 @@ envsubst < yaml/acme-dns/service.yaml | oc apply -f -
 | Variable | Description |
 |----------|-------------|
 | `ACMEDNS_NAMESPACE` | Namespace for ACME-DNS deployment |
+| `ACMEDNS_VERSION` | Image tag (`joohoi/acme-dns`, default `v2.0.2`) |
 
 ## How It Works
 

@@ -14,7 +14,7 @@ requiring public DNS or internet connectivity.
 ```bash
 make install-cert-manager-operator  # Install cert-manager-operator
 make quick-http-test                # Pebble + HTTP-01 cert (auto-validated)
-make clean                          # Clean up when done
+make clean                          # Remove toolkit-owned certs, issuers, Pebble, DNS (keeps operator)
 ```
 
 For DNS-01 with air-gapped fake DNS, use `make quick-dns-test` instead.
@@ -41,6 +41,8 @@ See [docs/README.md](docs/README.md) for the full index.
 | [Network Support](docs/network-support.md) | IPv4/IPv6/dual-stack |
 | [IBU Testing](docs/ibu-testing.md) | Image-Based Upgrade certificate validation |
 | [Troubleshooting](docs/troubleshooting.md) | Diagnostics and common failures |
+| [Configuration Reference](docs/configuration.md) | Environment variables, defaults, and namespaces |
+| [Shared Library](lib/README.md) | Functions available to scripts |
 | [Contributing](CONTRIBUTING.md) | Development setup and pull request process |
 
 ## Prerequisites

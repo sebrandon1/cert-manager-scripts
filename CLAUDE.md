@@ -56,7 +56,7 @@ make test-ibu-multi-algo      # IBU cert loss test with all key algorithms
 
 ### Cleanup
 ```bash
-make clean         # Remove certs, issuers, Pebble, fake DNS (keeps operator)
+make clean         # Remove toolkit-owned certs, issuers, monitoring, Pebble, fake DNS/acme-dns (keeps operator)
 make clean-ibu     # Remove IBU resources (MinIO, OADP, backups)
 make clean-multi-algo-certs            # Remove multi-algorithm test certs
 make uninstall-cert-manager-operator   # Remove operator (interactive confirm)
@@ -104,6 +104,9 @@ Organized by component: `cert-manager-operator/`, `pebble/`, `fake-dns-api/`, `i
 | `DRY_RUN` | `false` | Enable dry-run mode |
 | `SKIP_CONFIRM` | `0` | Set to `1` to skip interactive confirmation prompts (CI/automation) |
 | `MULTI_ALGO` | `false` | Use multi-algorithm certs (ECDSA, RSA, Ed25519) in IBU tests |
+
+See [docs/configuration.md](docs/configuration.md) for the complete variable reference
+(component versions, namespace overrides, issuers, IBU, and diagnostics).
 
 ### lib/common.sh API
 
@@ -177,8 +180,9 @@ CI runs on PRs to main (`.github/workflows/pre-main.yml`):
 4. **verify-structure** — directory layout, key files, script references
 5. **version-query-check** — version query scripts for pebble, acme-dns, operator, ubi9-python
 6. **unit-tests** — BATS (`make test-unit`), no cluster
-7. **kind-integration-test** — Kind cluster, Helm chart cert-manager v1.19.2 / v1.20.1 / v1.21.0
-8. **integration-test** — OCP 4.20/4.21/4.22 × OLM cert-manager-operator v1.19.2/v1.20.1/v1.21.0 CRC matrix (skipped for dependabot); `make quick-http-test`, API server cert, workload partitioning, network stack detection
+7. **yaml-validate** — `make validate-yaml` (kubeconform schema validation)
+8. **kind-integration-test** — Kind cluster, Helm chart cert-manager v1.19.2 / v1.20.1 / v1.21.0
+9. **integration-test** — OCP 4.20/4.21/4.22 × OLM cert-manager-operator v1.19.2/v1.20.1/v1.21.0 CRC matrix (skipped for dependabot); `make quick-http-test`, API server cert, workload partitioning, network stack detection
 
 ## Requirements
 

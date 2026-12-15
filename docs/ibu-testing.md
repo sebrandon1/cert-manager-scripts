@@ -125,7 +125,7 @@ make test-ibu-preserved             # Run Scenario 2 (preservation)
 
 ### Scenario 2: Certificate Preservation (With LCA Labels)
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────────┐
 │  Step 1: Label Resources for Preservation                        │
 │  ─────────────────────────────────────────────────────────────── │

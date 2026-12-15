@@ -11,6 +11,7 @@
 | [Network Support](network-support.md) | IPv4/IPv6/dual-stack cluster testing |
 | [IBU Testing](ibu-testing.md) | Image-Based Upgrade certificate validation |
 | [Troubleshooting](troubleshooting.md) | Common issues and diagnostic commands |
+| [Configuration Reference](configuration.md) | Environment variables, defaults, and namespaces |
 
 ## Reference
 
@@ -18,6 +19,7 @@
 |----------|-------------|
 | [IBU-FAQ](IBU-FAQ.md) | Frequently asked questions about IBU certificate testing |
 | [CI Cluster Health](CRC-CLUSTER-HEALTH-IMPROVEMENTS.md) | CRC health checks used by OCP integration tests |
+| [Shared Library](../lib/README.md) | `lib/common.sh` functions available to scripts |
 | [Contributing](../CONTRIBUTING.md) | Development setup and pull request process |
 
 ## Choosing a Challenge Type
