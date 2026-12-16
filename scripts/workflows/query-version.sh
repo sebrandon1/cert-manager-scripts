@@ -5,6 +5,7 @@
 # Description: Query upstream APIs for the latest version of a component
 # Usage: query-version.sh <component>
 # Components: pebble, acme-dns, operator, ubi9-python
+# Set GITHUB_TOKEN to authenticate GitHub API calls and avoid rate limits.
 ################################################################################
 
 set -euo pipefail
@@ -21,12 +22,30 @@ if [ -z "$component" ]; then
 	exit 1
 fi
 
-_curl_github() {
+_curl_github_once() {
 	if [[ -n "${GITHUB_TOKEN:-}" ]]; then
 		curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" "$@"
 	else
 		curl -fsSL "$@"
 	fi
+}
+
+_curl_github() {
+	local attempt out
+	# Unauthenticated GitHub API calls are rate limited and return HTTP 403;
+	# retry briefly for transient failures, then surface the real error.
+	for attempt in 1 2 3; do
+		if out=$(_curl_github_once "$@"); then
+			printf '%s' "$out"
+			return 0
+		fi
+		if [ "$attempt" -lt 3 ]; then
+			sleep $((attempt * 2))
+		fi
+	done
+	echo "GitHub API request failed after 3 attempts" >&2
+	echo "Set GITHUB_TOKEN to avoid unauthenticated rate limits" >&2
+	return 1
 }
 
 query_github_latest() {
