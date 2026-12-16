@@ -37,7 +37,7 @@ jobs:
           cm_versions=${cm_input:+"[\"${cm_input}\"]"}
           cm_versions=${cm_versions:-'["v1.19.2", "v1.20.1", "v1.21.0"]'}
           ocp_versions=${ocp_input:+"[\"${ocp_input}\"]"}
-          ocp_versions=${ocp_versions:-'["4.20", "4.21", "4.22"]'}
+          ocp_versions=${ocp_versions:-'["4.20", "4.21", "4.22", "5.0"]'}
           echo "matrix={\"cert-manager-version\":${cm_versions},\"ocp-version\":${ocp_versions}}" >> "$GITHUB_OUTPUT"
 
   lint:

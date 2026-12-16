@@ -182,7 +182,7 @@ CI runs on PRs to main (`.github/workflows/pre-main.yml`):
 6. **unit-tests** — BATS (`make test-unit`), no cluster
 7. **yaml-validate** — `make validate-yaml` (kubeconform schema validation)
 8. **kind-integration-test** — Kind cluster, Helm chart cert-manager v1.19.2 / v1.20.1 / v1.21.0
-9. **integration-test** — OCP 4.20/4.21/4.22 × OLM cert-manager-operator v1.19.2/v1.20.1/v1.21.0 CRC matrix (skipped for dependabot); `make quick-http-test`, API server cert, workload partitioning, network stack detection
+9. **integration-test** — OCP 4.20/4.21/4.22/5.0 × OLM cert-manager-operator v1.19.2/v1.20.1/v1.21.0 CRC matrix (skipped for dependabot); `make quick-http-test`, API server cert, workload partitioning, network stack detection
 
 ## Requirements
 
