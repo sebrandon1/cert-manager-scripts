@@ -10,8 +10,8 @@ CERT_MANAGER_VERSION="${CERT_MANAGER_VERSION:-v1.21.0}"
 OPERATOR_PACKAGE="${OPERATOR_PACKAGE:-openshift-cert-manager-operator}"
 PYXIS_API="${PYXIS_API:-https://catalog.redhat.com/api/containers/v1/operators/bundles}"
 
-if [[ ! "$OCP_VERSION" =~ ^4\.[0-9]+$ ]]; then
-	echo "Invalid OCP_VERSION '$OCP_VERSION'; expected a version such as 4.20" >&2
+if [[ ! "$OCP_VERSION" =~ ^[45]\.[0-9]+$ ]]; then
+	echo "Invalid OCP_VERSION '$OCP_VERSION'; expected a version such as 4.20 or 5.0" >&2
 	exit 2
 fi
 
