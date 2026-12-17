@@ -63,6 +63,10 @@ jobs:
     needs: [setup, lint]
     strategy:
       fail-fast: false
+      # Every cell deploys a CRC cluster that probes mirror.openshift.com.
+      # Running the whole matrix at once trips the mirror's rate limit (HTTP
+      # 403), which fails the deploy step and takes the whole job down.
+      max-parallel: 3
       matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
     uses: ./.github/workflows/reusable-integration-test.yml
     with:

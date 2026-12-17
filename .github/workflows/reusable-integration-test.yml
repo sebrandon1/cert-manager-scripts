@@ -84,6 +84,13 @@ jobs:
           bundleCache: true
           desiredOCPVersion: ${{ inputs.ocp-version }}
           waitForOperatorsReady: true
+        env:
+          # quick-ocp probes mirror.openshift.com before deploying and treats
+          # HTTP 403 as a rate limit, but its defaults (5 attempts, 5s base)
+          # give up after ~75s and fail a ~90 minute job. Widen that window to
+          # roughly 16 minutes so a rate-limit burst rides out instead.
+          CONNECTIVITY_RETRIES: '7'
+          CONNECTIVITY_RETRY_DELAY: '15'
 
       - name: Wait for cluster operators to stabilize
         run: ./scripts/workflows/wait-for-cluster-operators.sh
@@ -214,6 +221,10 @@ jobs:
           timeout_minutes: 10
           max_attempts: 2
           retry_on: error
+          # create-multi-algo-certs.sh skips certificates that already exist,
+          # so without this the retry re-waits on the same never-Ready objects
+          # from the failed attempt and can never recover within the job.
+          on_retry_command: make clean-multi-algo-certs || true
           command: make quick-multi-algo-test
 
       - name: Verify workload partitioning configuration
