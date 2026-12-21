@@ -74,7 +74,7 @@ CHANNEL=stable-v1.21 CERT_MANAGER_VERSION=v1.21.0 make install-cert-manager-oper
 ```
 
 **Environment variables:**
-- `CERT_MANAGER_VERSION` — requested startingCSV version (default: `v1.21.0`)
+- `CERT_MANAGER_VERSION` — requested startingCSV version (default: `v1.21.1`)
 - `CHANNEL` — OLM Subscription channel (default: `stable-vX.Y` derived from `CERT_MANAGER_VERSION`; the floating `stable-v1` channel skips z-stream releases such as v1.19.2)
 
 See the [Configuration Reference](configuration.md) for every variable, including component versions and namespace overrides.
